@@ -7,10 +7,10 @@ LANDING_DIR = os.path.join(BASE_DIR, "landing")
 ASSETS_DIR = os.path.join(LANDING_DIR, "assets")
 
 app = Flask(__name__)
-app.secret_key = "mite-nutritech-2026-secret-key"
+app.secret_key = os.getenv("FLASK_SECRET_KEY", os.urandom(24))
 
 SUPABASE_URL = "https://ciosgjvbflsnrkhbriqh.supabase.co"
-SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNpb3NnanZiZmxzbnJraGJyaXFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzEzOTMxNzcsImV4cCI6MjA4Njk2OTE3N30.srqPJAD4P92O9MykAfaLklWYV_iZo11WlIAlDDamXiM"
+SUPABASE_KEY = os.getenv("SUPABASE_KEY", "")
 
 
 @app.route("/")
